@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATELIER — конструктор страницы бизнеса в рублях</title>
+<style>
+:root{--bg:#101010;--panel:#191919;--line:#303030;--gold:#d8b779;--muted:#a9a39a;--white:#f6f1e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,Arial,sans-serif}
+header{padding:22px max(20px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.logo{letter-spacing:.22em;font-size:13px;color:var(--gold)}.tag{color:var(--muted);font-size:12px}
+main{max-width:1120px;margin:28px auto;padding:0 18px;display:grid;grid-template-columns: minmax(280px,420px) 1fr;gap:22px}
+.panel,.preview{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+h1{font-size:26px;line-height:1.15;margin:0 0 8px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);margin:22px 0 12px}
+p{color:var(--muted);margin:0 0 16px}.field{display:block;margin:11px 0;color:var(--muted);font-size:12px}
+input,textarea{width:100%;margin-top:5px;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#111;color:var(--white);font:inherit;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:72px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 100px 34px;gap:7px;margin:8px 0}.row input{margin:0;min-width:0}.row button{border:1px solid var(--line);background:#242424;color:#fff;border-radius:9px}
+button{cursor:pointer}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.btn{padding:11px 14px;border:1px solid var(--gold);background:var(--gold);color:#17130d;border-radius:10px;font-weight:700}
+.btn.secondary{background:transparent;color:var(--gold)}.hint{font-size:12px;color:var(--muted);margin-top:9px}
+.preview{background:#e9e2d5;color:#201d18;min-height:600px;padding:0;overflow:hidden}
+.site{max-width:650px;margin:auto;padding:36px 30px}.site .brand{font-size:12px;letter-spacing:.25em;color:#8e6e3f}.site h3{font:42px/1.06 Georgia,serif;margin:18px 0 8px}.site .intro{color:#766d60}.site hr{border:0;border-top:1px solid #c9bdab;margin:24px 0}
+.service{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #d5cbbb}.service strong{font-weight:500}.price{white-space:nowrap}
+.total{display:flex;justify-content:space-between;font-size:18px;margin-top:20px}.contact{margin-top:26px;padding:17px;background:#ded4c4;border-radius:12px;color:#40382e}
+.qrwrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#222;padding:14px;border-radius:12px;margin-top:12px}.qrwrap img{width:132px;height:132px;background:white;padding:6px;border-radius:8px}.qrwrap small{color:var(--muted);max-width:210px}
+footer{text-align:center;color:#716b63;padding:20px;font-size:11px}
+@media(max-width:800px){main{grid-template-columns:1fr}.preview{min-height:500px}header{padding:18px}}
+@media print{body{background:white}.panel,header,footer,.no-print{display:none!important}main{display:block;margin:0;padding:0}.preview{border:0;border-radius:0;min-height:0;background:white}.site{padding:20mm}}
+</style></head>
+<body>
+<header><div class="logo">ATELIER / BUSINESS PAGE</div><div class="tag">Бесплатный конструктор мини-сайта</div></header>
+<main>
+<section class="panel">
+<h1>Страница твоего бизнеса</h1><p>Заполни данные — справа сразу появится готовая страница.</p>
+<h2>1. Информация</h2>
+<label class="field">Название бизнеса<input id="name" value="ATELIER"></label>
+<label class="field">Короткое описание<textarea id="desc">Услуги и забота о каждой детали.</textarea></label>
+<label class="field">Телефон / мессенджер<input id="phone" placeholder="+372 ... или @username"></label>
+<label class="field">Ссылка для кнопки связи<input id="contact" placeholder="https://wa.me/... или https://t.me/..."></label>
+<label class="field">Адрес / город<input id="address" placeholder="Таллинн"></label>
+<h2>2. Услуги и цены</h2>
+<div id="items"></div><button class="btn secondary" id="add">+ Добавить услугу</button>
+<h2>3. QR-код и публикация</h2>
+<label class="field">Публичная ссылка на опубликованную страницу<input id="url" placeholder="https://..."></label>
+<div class="hint">QR-код должен вести на публичную ссылку. Локальный файл на компьютере клиентам не откроется.</div>
+<div class="qrwrap"><img id="qr" alt="QR появится после ввода ссылки"><div><small id="qrnote">Вставь публичную ссылку — здесь появится QR-код для печати.</small><p><button class="btn secondary" id="saveqr" type="button">Скачать QR-код</button></p></div></div>
+<div class="actions no-print"><button class="btn" id="download">Скачать страницу HTML</button><button class="btn secondary" id="print">Печать / PDF</button></div>
+<div class="hint">Файл страницы можно разместить на бесплатном статическом хостинге. Публикация не происходит автоматически.</div>
+</section>
+<section class="preview"><div class="site" id="site">
+<div class="brand">ATELIER</div><h3>Услуги<br>и цены</h3><div class="intro">Услуги и забота о каждой детали.</div><hr><div id="viewitems"></div><div class="total"><span>Итого</span><strong id="sum">0 ₽</strong></div><div class="contact"><strong>Связаться</strong><div id="vphone"></div><div id="vaddress"></div><a id="vlink" href="#" style="color:#76562d">Написать нам</a></div></div></section>
+</main><footer>Создано с помощью ATELIER · Данные остаются в твоём браузере</footer>
+<script>
+const $=id=>document.getElementById(id);let entries=[{n:"Консультация",p:"25"},{n:"Основная услуга",p:"50"}];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+$('items').innerHTML=entries.map((x,i)=>`<div class="row"><input aria-label="Услуга" data-i="${i}" data-k="n" value="${esc(x.n)}"><input aria-label="Цена" data-i="${i}" data-k="p" type="number" min="0" step=".01" value="${esc(x.p)}"><button data-del="${i}" aria-label="Удалить">×</button></div>`).join('');
+document.querySelectorAll('#items input').forEach(el=>el.addEventListener('input',e=>{entries[+e.target.dataset.i][e.target.dataset.k]=e.target.value;renderView()}));
+document.querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{entries.splice(+el.dataset.del,1);render()});renderView();}
+function renderView(){
+const name=$('name').value||'Ваш бизнес';$('site').querySelector('.brand').textContent=name.toUpperCase();$('site').querySelector('h3').innerHTML=esc(name).replace(/\s+/g,'<br>');$('site').querySelector('.intro').textContent=$('desc').value;
+$('viewitems').innerHTML=entries.map(x=>`<div class="service"><strong>${esc(x.n||'Услуга')}</strong><span class="price">${esc(x.p||'0')} ₽</span></div>`).join('');
+$('sum').textContent=entries.reduce((a,x)=>a+(Number(x.p)||0),0).toFixed(2)+' ₽';$('vphone').textContent=$('phone').value;$('vaddress').textContent=$('address').value;
+const link=$('contact').value;$('vlink').href=/^https?:\/\//i.test(link)?link:'#';$('vlink').style.display=link?'inline':'none';
+}
+['name','desc','phone','contact','address'].forEach(id=>$(id).addEventListener('input',renderView));
+$('add').onclick=()=>{entries.push({n:'Новая услуга',p:'0'});render()};
+$('url').addEventListener('input',()=>{let u=$('url').value.trim();if(/^https?:\/\//i.test(u)){$('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(u);$('qrnote').textContent='QR ведёт на указанную публичную ссылку.'}else{$('qr').removeAttribute('src');$('qrnote').textContent='Вставь публичную ссылку — здесь появится QR-код для печати.'}});
+$('saveqr').onclick=()=>{if(!$('qr').src||!/^https?:\/\//i.test($('url').value.trim())){alert('Сначала вставь публичную ссылку на сайт.');return;}let a=document.createElement('a');a.href=$('qr').src;a.download='atelier-qr.png';a.target='_blank';a.click();};
+$('print').onclick=()=>window.print();
+$('download').onclick=()=>{let html='<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc($('name').value)+'</title><style>body{font:16px Arial;background:#e9e2d5;color:#201d18;margin:0}.site{max-width:650px;margin:auto;padding:40px 28px}.brand{letter-spacing:.2em;color:#8e6e3f;font-size:12px}h1{font:42px Georgia;margin:20px 0 8px}.intro{color:#766d60}.service,.total{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #c9bdab}.contact{margin-top:28px;padding:18px;background:#ded4c4;border-radius:12px}a{color:#76562d}</style><div class="site"><div class="brand">'+esc($('name').value.toUpperCase())+'</div><h1>'+esc($('name').value)+'</h1><p class="intro">'+esc($('desc').value)+'</p><hr>'+entries.map(x=>'<div class="service"><span>'+esc(x.n)+'</span><b>'+esc(x.p)+' ₽</b></div>').join('')+'<div class="total"><b>Итого</b><b>'+$('sum').textContent+'</b></div><div class="contact"><b>Связаться</b><p>'+esc($('phone').value)+'</p><p>'+esc($('address').value)+'</p>'+( /^https?:\/\//i.test($('contact').value)?'<a href="'+esc($('contact').value)+'">Написать нам</a>':'')+'</div></div></html>';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='business-page.html';a.click();URL.revokeObjectURL(a.href)};
+render();
+</script></body></html>
